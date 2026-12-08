@@ -1,0 +1,4 @@
+import Link from "next/link";
+import Portfolio from "@/components/sections/Portfolio";
+export const metadata={title:"Portafolio",description:"Producción audiovisual, proyectos y exploraciones de identidad de YZN."};
+export default function Page(){return <><section className="wrap editorial"><p className="kicker">Selección de trabajos</p><h1>Portafolio</h1><div className="feature"><p className="kicker">Proyecto universitario · 2026</p><h2>Chinambí Xperience</h2><p>Producción audiovisual para un recorrido turístico en el Carchi.</p><Link href="/portfolio/chinambi-xperience">Abrir el caso →</Link></div></section><Portfolio/></>}

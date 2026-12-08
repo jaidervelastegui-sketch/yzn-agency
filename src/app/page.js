@@ -1,31 +1,3 @@
-import { LenisController, MotionController } from "@/components/animations";
-import Footer from "@/components/layout/Footer";
-import Navbar from "@/components/layout/Navbar";
-import PageShell from "@/components/layout/PageShell";
-import Contact from "@/components/sections/Contact";
-import Hero from "@/components/sections/Hero";
-import Portfolio from "@/components/sections/Portfolio";
-import Agency from "@/components/sections/Agency";
-import Process from "@/components/sections/Process";
-import Services from "@/components/sections/Services";
-import Testimonials from "@/components/sections/Testimonials";
-
-export default function Home() {
-  return (
-    <PageShell>
-      <LenisController />
-      <MotionController />
-      <Navbar />
-      <main>
-        <Hero />
-        <Agency />
-        <Services />
-        <Process />
-        <Portfolio />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
-    </PageShell>
-  );
-}
+import Link from "next/link";
+import LegacyLinks from "@/components/layout/LegacyLinks";
+export default function Home(){return <><LegacyLinks/><section className="cover"><div className="wrap"><p className="kicker">Agencia creativa · Tulcán</p><h1>Historias que<br/><em>se ven.</em></h1><p className="lead">Producción audiovisual, branding y estrategia digital para marcas y creadores.</p><div className="actions"><Link className="pill" href="/portfolio">Ver proyectos ↗</Link><Link href="/contacto">Hablemos →</Link></div></div></section><section className="feature wrap"><p className="kicker">Proyecto destacado · Turismo</p><h2>Chinambí Xperience</h2><p>Un recorrido por el cacao, las fincas y las piscinas de Chinambí contado desde el audiovisual.</p><Link href="/portfolio/chinambi-xperience">Explorar el proyecto →</Link></section></>}

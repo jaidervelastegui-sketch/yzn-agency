@@ -1,30 +1,8 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import SiteNav from "@/components/layout/SiteNav";
 import "./globals.css";
-import PageTransition from "@/components/ui/PageTransition";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata = {
-  title: "YZN | Agencia Creativa Digital",
-  description:
-    "Producción audiovisual, diseño, branding y contenido digital para marcas que quieren destacar.",
-};
-
-export default function RootLayout({ children }) {
-  return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col"><PageTransition>{children}</PageTransition></body>
-    </html>
-  );
+import "./site.css";
+export const metadata = {metadataBase:new URL("https://yzn-agency.vercel.app"),title:{default:"YZN | Agencia creativa en Tulcán",template:"%s · YZN"},description:"Producción audiovisual, branding y estrategia digital para marcas y creadores en Tulcán, Ecuador."};
+export default function RootLayout({children}) {
+ return <html lang="es"><body><SiteNav/><main id="contenido" tabIndex={-1}>{children}</main><footer className="site-foot"><strong>YZN</strong><span>Tulcán, Ecuador</span><Link href="/portfolio">Portafolio</Link><Link href="/contacto">Contacto</Link></footer></body></html>;
 }

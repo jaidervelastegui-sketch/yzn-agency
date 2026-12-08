@@ -1,7 +1,4 @@
 import { notFound } from "next/navigation";
-import { LenisController, MotionController } from "@/components/animations";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import {
   getPortfolioProjects,
   getPortfolioProjectBySlug,
@@ -23,7 +20,7 @@ export async function generateMetadata({ params }) {
   if (!project) return {};
 
   return {
-    title: `${project.title} | YZN`,
+    title: project.title,
     description: project.description,
     openGraph: {
       title: `${project.title} | YZN`,
@@ -43,17 +40,11 @@ export default async function PortfolioPage({ params }) {
 
   return (
     <>
-      <LenisController />
-      <MotionController />
-      <Navbar />
-      <main>
         <PortfolioHero project={project} />
         <PortfolioInfo project={project} />
         <PortfolioGallery project={project} />
         <PortfolioNavigation prev={adjacent.prev} next={adjacent.next} />
-        <PortfolioCTA />
-      </main>
-      <Footer />
+        <PortfolioCTA project={project.title} />
     </>
   );
 }
