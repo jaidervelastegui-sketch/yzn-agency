@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   if (!project) return {};
 
   return {
-    title: `${project.title} | YZN`,
+    title: project.title,
     description: project.description,
     openGraph: {
       title: `${project.title} | YZN`,
@@ -40,17 +40,11 @@ export default async function PortfolioPage({ params }) {
 
   return (
     <>
-
-
-
-      
         <PortfolioHero project={project} />
         <PortfolioInfo project={project} />
         <PortfolioGallery project={project} />
         <PortfolioNavigation prev={adjacent.prev} next={adjacent.next} />
         <PortfolioCTA project={project.title} />
-      
-
     </>
   );
 }
