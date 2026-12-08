@@ -11,9 +11,8 @@ export default function Portfolio() {
       <div className="absolute left-[-16rem] bottom-40 -z-10 h-[34rem] w-[34rem] rounded-full bg-white/[0.035] blur-[130px]" />
 
       <Container>
-        <SectionTitle eyebrow="Portafolio" title="Cuatro universos. Una misma obsesión por el detalle.">
-          Showcase de proyectos concebidos como piezas de agencia: dirección, sistema visual y presencia premium.
-        </SectionTitle>
+        <SectionTitle eyebrow="Portafolio" title="Estudios visuales">
+          Dirección de arte, identidad y contenido digital. </SectionTitle>
 
         <div className="space-y-12 lg:space-y-16" data-motion-group>
           {projects.map((project, index) => (

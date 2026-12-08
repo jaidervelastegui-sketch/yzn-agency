@@ -1,0 +1,1 @@
+import Link from "next/link"; export default function Missing(){return <section className="wrap editorial"><p className="kicker">404</p><h1>Página no encontrada</h1><Link className="pill" href="/portfolio">Volver al portafolio</Link></section>}

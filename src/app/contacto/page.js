@@ -1,0 +1,3 @@
+import Brief from "./Brief";
+export const metadata={title:"Contacto",description:"Consulta con YZN sobre tu próximo proyecto."};
+export default async function Page({searchParams}){const params=await searchParams;return <section className="wrap editorial"><p className="kicker">Hablemos</p><h1>Tu próximo proyecto</h1><p className="lead">Cuéntanos qué quieres producir, para quién y en qué fecha.</p><Brief project={typeof params.proyecto==="string"?params.proyecto.slice(0,100):""}/></section>}

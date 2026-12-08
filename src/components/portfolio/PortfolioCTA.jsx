@@ -1,7 +1,7 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 
-export default function PortfolioCTA() {
+export default function PortfolioCTA({ project }) {
   return (
     <section className="py-20 sm:py-40 bg-[#030303]">
       <Container>
@@ -9,7 +9,7 @@ export default function PortfolioCTA() {
           <h2 className="text-3xl sm:text-5xl font-semibold leading-[1.06] tracking-[-0.06em] text-white">
             ¿Listo para crear algo igual de impactante?
           </h2>
-          <Button className="mt-10" href="/#contacto">
+          <Button className="mt-10" href={`/contacto?proyecto=${encodeURIComponent(project)}`}>
             Solicitar propuesta
           </Button>
         </div>
