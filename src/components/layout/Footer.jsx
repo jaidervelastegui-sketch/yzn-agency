@@ -1,12 +1,17 @@
 import Container from "@/components/ui/Container";
+import { getWhatsAppHref } from "@/lib/contact";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#030303] py-10" data-motion-section="footer">
-      <Container className="flex flex-col gap-5 text-xs uppercase tracking-[0.24em] text-white/38 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-black tracking-[0.42em] text-white" data-motion-item>YZN</p>
-        <p data-motion-item>Dirección creativa · Branding · Contenido digital</p>
-        <p data-motion-item>© 2026</p>
+    <footer className="footer" data-motion-section="footer">
+      <Container className="wrap">
+        <img src="/logo-white.jpg" alt="YZN" data-motion-item height={42} />
+        <p data-motion-item>
+          Producción audiovisual · Branding · Crecimiento
+        </p>
+        <p data-motion-item>
+          © 2026 · Tulcán, Ecuador
+        </p>
       </Container>
     </footer>
   );

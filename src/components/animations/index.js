@@ -1,4 +1,4 @@
-export { createGsapContext, gsap } from "./gsapClient";
+export { createGsapContext, gsap, motionFrom, prefersReducedMotion, restoreMotion } from "./gsapClient";
 export { default as LenisController } from "./LenisController";
 export { default as MotionController } from "./MotionController";
 export { motionDefaults, motionSections, motionSelectors } from "./motionConfig";

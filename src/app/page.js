@@ -8,7 +8,22 @@ import Portfolio from "@/components/sections/Portfolio";
 import Agency from "@/components/sections/Agency";
 import Process from "@/components/sections/Process";
 import Services from "@/components/sections/Services";
-import Testimonials from "@/components/sections/Testimonials";
+
+export const metadata = {
+  title: 'Agencia Creativa y Productora Audiovisual',
+  description: 'Producción audiovisual, branding, marketing digital y estrategia de contenido para marcas y creadores. Convertimos ideas en presencia.',
+  openGraph: {
+    title: 'YZN | Agencia Creativa y Productora Audiovisual',
+    description: 'Producción audiovisual, branding, marketing digital y estrategia de contenido para marcas y creadores. Convertimos ideas en presencia.',
+    images: ['/og-image.png'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'YZN | Agencia Creativa y Productora Audiovisual',
+    description: 'Producción audiovisual, branding, marketing digital y estrategia de contenido para marcas y creadores. Convertimos ideas en presencia.',
+    images: ['/og-image.png'],
+  },
+};
 
 export default function Home() {
   return (
@@ -21,8 +36,7 @@ export default function Home() {
         <Agency />
         <Services />
         <Process />
-        <Portfolio />
-        <Testimonials />
+        <Portfolio isPortfolioPage={false} />
         <Contact />
       </main>
       <Footer />

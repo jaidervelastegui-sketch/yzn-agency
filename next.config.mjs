@@ -1,6 +1,64 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
+  reactStrictMode: true,
+  
+  // Image optimization - disable for now since we use custom compositions
+  images: {
+    unoptimized: true,
+  },
+  
+  // Turbopack configuration for path aliases
+  turbopack: {
+    resolveAlias: {
+      '@/*': './src/*',
+    },
+  },
+  
+  // Security headers
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-DNS-Prefetch-Control',
+            value: 'on',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+        ],
+      },
+    ];
+  },
+  
+  // Robots.txt and sitemap.xml generation
+  async rewrites() {
+    return [
+      {
+        source: '/robots.txt',
+        destination: '/api/robots',
+      },
+      {
+        source: '/sitemap.xml',
+        destination: '/api/sitemap',
+      },
+    ];
+  },
 };
 
 export default nextConfig;

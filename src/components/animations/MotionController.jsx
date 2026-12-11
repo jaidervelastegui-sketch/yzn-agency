@@ -3,19 +3,20 @@
 import { useEffect, useLayoutEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { gsap } from "./gsapClient";
+import { gsap, motionFrom, restoreMotion } from "./gsapClient";
 import { motionDefaults } from "./motionConfig";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+const MOTION_SELECTOR =
+  "[data-motion-text], [data-motion-title], [data-motion-visual], [data-motion-button], [data-motion-item], [data-motion-group], [data-motion-section]";
+
 export default function MotionController() {
   useIsomorphicLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const allMotionElements = document.querySelectorAll(
-      "[data-motion-text], [data-motion-title], [data-motion-visual], [data-motion-button], [data-motion-item], [data-motion-group], [data-motion-section]",
-    );
+    const allMotionElements = document.querySelectorAll(MOTION_SELECTOR);
 
     const context = gsap.context(() => {
       const navbar = document.querySelector('[data-motion-section="navbar"]');
@@ -26,7 +27,7 @@ export default function MotionController() {
       const contact = document.querySelector('[data-motion-section="contact"]');
 
       if (navbar) {
-        gsap.from(navbar, {
+        motionFrom(navbar, {
           ...motionDefaults,
           y: -28,
           autoAlpha: 0,
@@ -40,7 +41,7 @@ export default function MotionController() {
           "[data-motion-text], [data-motion-title], [data-motion-button], [data-motion-visual]",
         );
 
-        gsap.from(heroElements, {
+        motionFrom(heroElements, {
           ...motionDefaults,
           y: 34,
           autoAlpha: 0,
@@ -53,73 +54,48 @@ export default function MotionController() {
 
       if (services) {
         const serviceCards = services.querySelectorAll('[data-motion-item^="service-"]');
-
         serviceCards.forEach((card) => {
-          gsap.from(card, {
+          motionFrom(card, {
             ...motionDefaults,
             y: 56,
             autoAlpha: 0,
             scale: 0.98,
-            scrollTrigger: {
-              trigger: card,
-              start: "top 78%",
-              once: true,
-            },
+            scrollTrigger: { trigger: card, start: "top 78%", once: true },
           });
         });
       }
 
       if (portfolio) {
         const projects = portfolio.querySelectorAll('[data-motion-item^="project-"]');
-
         projects.forEach((project) => {
-          gsap.from(project, {
+          motionFrom(project, {
             ...motionDefaults,
             y: 70,
             autoAlpha: 0,
             duration: 1,
-            scrollTrigger: {
-              trigger: project,
-              start: "top 78%",
-              once: true,
-            },
+            scrollTrigger: { trigger: project, start: "top 78%", once: true },
           });
         });
       }
 
       [testimonials, contact].forEach((section) => {
-        if (!section) {
-          return;
-        }
-
-        gsap.from(section.querySelectorAll("[data-motion-group], [data-motion-item]"), {
+        if (!section) return;
+        motionFrom(section.querySelectorAll("[data-motion-group], [data-motion-item]"), {
           ...motionDefaults,
           autoAlpha: 0,
           duration: 0.95,
           stagger: 0.08,
-          scrollTrigger: {
-            trigger: section,
-            start: "top 76%",
-            once: true,
-          },
+          scrollTrigger: { trigger: section, start: "top 76%", once: true },
         });
       });
     });
 
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
-    const safetyTimer = setTimeout(() => {
-      gsap.set(allMotionElements, {
-        opacity: 1,
-        visibility: "visible",
-        clearProps: "transform",
-      });
-      ScrollTrigger.refresh();
-    }, 3000);
-
     return () => {
       context.revert();
-      clearTimeout(safetyTimer);
+      // Garantiza que ningún nodo quede invisible al salir de la ruta.
+      restoreMotion(allMotionElements);
     };
   }, []);
 

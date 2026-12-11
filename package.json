@@ -18,8 +18,12 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "lighthouse": "^13.8.0",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4"
   }
 }

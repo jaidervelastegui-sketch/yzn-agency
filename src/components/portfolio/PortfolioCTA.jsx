@@ -1,5 +1,6 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import { getWhatsAppHref } from "@/lib/contact";
 
 export default function PortfolioCTA() {
   return (
@@ -9,7 +10,12 @@ export default function PortfolioCTA() {
           <h2 className="text-3xl sm:text-5xl font-semibold leading-[1.06] tracking-[-0.06em] text-white">
             ¿Listo para crear algo igual de impactante?
           </h2>
-          <Button className="mt-10" href="/#contacto">
+          <Button
+            className="mt-10"
+            href={getWhatsAppHref("portfolio")}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
             Solicitar propuesta
           </Button>
         </div>

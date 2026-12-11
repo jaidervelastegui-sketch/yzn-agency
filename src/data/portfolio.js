@@ -1,4 +1,35 @@
-export const portfolioProjects = [
+/**
+ * Portfolio Data — Centralized source of truth
+ * Distinguishes between accredited (approved) projects and reference material.
+ * Only accredited projects appear in public catalog, routes, and sitemaps.
+ */
+
+// Accredited projects — approved for public display
+export const accreditedProjects = [
+  // Add accredited projects here when authorized
+  // Example structure:
+  // {
+  //   slug: "proyecto-real",
+  //   title: "Nombre Real",
+  //   client: "Cliente Real",
+  //   category: "Categoría",
+  //   year: "2026",
+  //   description: "Descripción real...",
+  //   services: ["Servicio 1", "Servicio 2"],
+  //   challenge: "...",
+  //   solution: "...",
+  //   results: ["Resultado 1", "Resultado 2"],
+  //   accent: "fuchsia",
+  //   visual: "...",
+  //   panel: "...",
+  //   status: "accredited",
+  //   thumbnail: "/proyecto-real-thumb.jpg",
+  // },
+];
+
+// Reference material — local only, pending authorization
+// These are NOT included in public routes, sitemaps, or catalog
+export const referenceProjects = [
   {
     slug: "dom",
     title: "Dôm",
@@ -23,6 +54,10 @@ export const portfolioProjects = [
       "bg-[radial-gradient(circle_at_18%_22%,rgba(255,255,255,0.55),transparent_18%),radial-gradient(circle_at_68%_72%,rgba(217,70,239,0.38),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.12),rgba(217,70,239,0.18)_42%,rgba(0,0,0,0.12))]",
     panel:
       "bg-[radial-gradient(circle_at_40%_30%,rgba(255,255,255,0.3),rgba(217,70,239,0.16)_50%,transparent_80%)] shadow-[0_0_130px_rgba(217,70,239,0.35)]",
+    status: "reference",
+    thumbnail: "/dom-thumb.jpg",
+    referenceSource: "Chinambí",
+    referenceNote: "Fotograma de referencia — pendiente de autorización",
   },
   {
     slug: "ritual",
@@ -48,6 +83,10 @@ export const portfolioProjects = [
       "bg-[radial-gradient(circle_at_50%_80%,rgba(255,255,255,0.5),transparent_22%),radial-gradient(circle_at_30%_20%,rgba(196,181,253,0.4),transparent_35%),linear-gradient(145deg,rgba(255,255,255,0.1),rgba(168,85,247,0.2)_50%,rgba(0,0,0,0.12))]",
     panel:
       "bg-[radial-gradient(circle_at_50%_60%,rgba(255,255,255,0.3),rgba(168,85,247,0.16)_50%,transparent_80%)] shadow-[0_0_130px_rgba(168,85,247,0.35)]",
+    status: "reference",
+    thumbnail: "/ritual-thumb.jpg",
+    referenceSource: "Tulcanquer",
+    referenceNote: "Fotograma de referencia — pendiente de autorización",
   },
   {
     slug: "taller-de-bosque",
@@ -73,6 +112,10 @@ export const portfolioProjects = [
       "bg-[radial-gradient(circle_at_75%_15%,rgba(255,255,255,0.52),transparent_20%),radial-gradient(circle_at_20%_70%,rgba(16,185,129,0.4),transparent_30%),linear-gradient(145deg,rgba(255,255,255,0.1),rgba(16,185,129,0.2)_40%,rgba(0,0,0,0.12))]",
     panel:
       "bg-[radial-gradient(circle_at_60%_30%,rgba(255,255,255,0.3),rgba(16,185,129,0.16)_50%,transparent_80%)] shadow-[0_0_130px_rgba(16,185,129,0.35)]",
+    status: "reference",
+    thumbnail: "/taller-de-bosque-thumb.jpg",
+    referenceSource: "Chinambí",
+    referenceNote: "Fotograma de referencia — pendiente de autorización",
   },
   {
     slug: "club-milan",
@@ -98,8 +141,54 @@ export const portfolioProjects = [
       "bg-[radial-gradient(circle_at_85%_50%,rgba(255,255,255,0.5),transparent_20%),radial-gradient(circle_at_20%_30%,rgba(56,189,248,0.38),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.12),rgba(56,189,248,0.2)_45%,rgba(0,0,0,0.12))]",
     panel:
       "bg-[radial-gradient(circle_at_30%_40%,rgba(255,255,255,0.3),rgba(56,189,248,0.16)_50%,transparent_80%)] shadow-[0_0_130px_rgba(56,189,248,0.35)]",
+    status: "reference",
+    thumbnail: "/club-milan-thumb.jpg",
+    referenceSource: "Tulcanquer",
+    referenceNote: "Fotograma de referencia — pendiente de autorización",
   },
 ];
+
+// Legacy export for backward compatibility with existing detail pages
+// Only includes reference projects for now (detail pages exist for them)
+export const portfolioProjects = referenceProjects;
+
+// Helper functions
+export function getAccreditedProjects() {
+  return accreditedProjects;
+}
+
+export function getReferenceProjects() {
+  return referenceProjects;
+}
+
+export function getAllProjects() {
+  return [...accreditedProjects, ...referenceProjects];
+}
+
+export function getPublicProjects() {
+  // Only accredited projects go to public catalog, routes, sitemaps
+  return accreditedProjects;
+}
+
+export function getProjectBySlug(slug) {
+  const all = getAllProjects();
+  return all.find((p) => p.slug === slug) || null;
+}
+
+export function getPublicProjectBySlug(slug) {
+  return accreditedProjects.find((p) => p.slug === slug) || null;
+}
+
+export function getAdjacentPublicProjects(slug) {
+  const projects = accreditedProjects;
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index === -1) return { prev: null, next: null };
+
+  return {
+    prev: index > 0 ? projects[index - 1] : null,
+    next: index < projects.length - 1 ? projects[index + 1] : null,
+  };
+}
 
 export const portfolioAccents = {
   emerald:
@@ -110,21 +199,3 @@ export const portfolioAccents = {
   violet:
     "bg-violet-200/80 shadow-[0_0_34px_rgba(221,214,254,0.38)]",
 };
-
-export function getPortfolioProjects() {
-  return portfolioProjects;
-}
-
-export function getPortfolioProjectBySlug(slug) {
-  return portfolioProjects.find((p) => p.slug === slug) || null;
-}
-
-export function getAdjacentPortfolioProjects(slug) {
-  const index = portfolioProjects.findIndex((p) => p.slug === slug);
-  if (index === -1) return { prev: null, next: null };
-
-  return {
-    prev: index > 0 ? portfolioProjects[index - 1] : null,
-    next: index < portfolioProjects.length - 1 ? portfolioProjects[index + 1] : null,
-  };
-}

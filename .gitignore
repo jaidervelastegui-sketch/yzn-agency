@@ -10,8 +10,12 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# testing — generated artifacts must never be committed from public/
 /coverage
+/public/lighthouse-*.png
+/public/lighthouse-*.json
+/public/navigation-*.png
+/public/navigation-*.json
 
 # next.js
 /.next/
@@ -39,3 +43,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private resources (pending authorization)
+/recursos-privados/
+/YZN_Revision_*/
+/capture-*.js
+
+.vercel
+.env*
