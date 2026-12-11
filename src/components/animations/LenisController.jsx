@@ -25,9 +25,15 @@ export default function LenisController() {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    const initialFrame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+
+      const initialSection = document.getElementById(window.location.hash.slice(1));
+      if (initialSection) lenis.scrollTo(initialSection, { immediate: true });
+    });
 
     return () => {
+      cancelAnimationFrame(initialFrame);
       lenis.off("scroll", updateScrollTrigger);
       gsap.ticker.remove(raf);
       lenis.destroy();

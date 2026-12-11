@@ -46,6 +46,14 @@ const nextConfig = {
     ];
   },
   
+  async redirects() {
+    return [
+      { source: '/agencia', destination: '/#agencia', permanent: true },
+      { source: '/proceso', destination: '/#proceso', permanent: true },
+      { source: '/contacto', destination: '/#contacto', permanent: true },
+    ];
+  },
+
   // Robots.txt and sitemap.xml generation
   async rewrites() {
     return [

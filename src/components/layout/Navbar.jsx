@@ -19,6 +19,20 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("inicio");
   const [hidden, setHidden] = useState(false);
   const lastScroll = useRef(0);
+  const menuButton = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
   useEffect(() => {
     const sectionIds = ["inicio", ...navItems.map((item) => item.href.replace("#", "").replace("/servicios", "servicios"))];
@@ -101,8 +115,9 @@ export default function Navbar() {
       </a>
 
       <button
+        ref={menuButton}
         aria-expanded={open}
-        aria-label="Abrir menú"
+        aria-label={open ? "Cerrar menú" : "Abrir menú"}
         className="menu-btn"
         data-motion-item
         onClick={() => setOpen((current) => !current)}
