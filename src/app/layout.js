@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 import PageTransition from "@/components/ui/PageTransition";
 
 const geistSans = Geist({
@@ -13,7 +14,6 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL('https://yzn-agency.vercel.app'),
   title: {
     default: 'YZN | Agencia Creativa y Productora Audiovisual',
     template: '%s | YZN',
@@ -40,7 +40,7 @@ export const metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://yzn-agency.vercel.app'),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: '/',
     languages: {
@@ -51,7 +51,7 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_EC',
-    url: 'https://yzn-agency.vercel.app',
+    url: '/',
     siteName: 'YZN Agency',
     title: 'YZN | Agencia Creativa y Productora Audiovisual',
     description: 'Producción audiovisual, branding, marketing digital y estrategia de contenido para marcas y creadores. Convertimos ideas en presencia.',

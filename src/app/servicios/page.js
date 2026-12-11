@@ -7,7 +7,9 @@ import ServicesPage from "@/components/sections/ServicesPage";
 export const metadata = {
   title: 'Servicios | Producción Audiovisual, Branding y Creadores',
   description: 'Descubre nuestros servicios de producción audiovisual, branding y marketing, y gestión para creadores. Cada proyecto, una estrategia adaptada a tu marca.',
+  alternates: { canonical: '/servicios', languages: { es: '/servicios', 'x-default': '/servicios' } },
   openGraph: {
+    url: '/servicios',
     title: 'Servicios | YZN Agency',
     description: 'Producción audiovisual, branding y marketing, y servicios para creadores. Cada proyecto, una estrategia.',
     images: ['/og-image.png'],

@@ -17,10 +17,15 @@ const nextConfig = {
   
   // Security headers
   async headers() {
+    const previewHeaders = process.env.NETLIFY === 'true' && process.env.CONTEXT !== 'production'
+      ? [{ key: 'X-Robots-Tag', value: 'noindex' }]
+      : [];
+
     return [
       {
         source: '/:path*',
         headers: [
+          ...previewHeaders,
           {
             key: 'X-DNS-Prefetch-Control',
             value: 'on',

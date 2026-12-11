@@ -174,6 +174,8 @@ for (const vp of [
   });
 
   await check(`loader-home-${vp.name}`, 'Loader', async () => {
+    await page.waitForFunction(() => window.__loaderMax > 0, null, { timeout: 8000 });
+    await page.locator('[class*="z-[100]"]').waitFor({ state: 'detached', timeout: 8000 });
     const max = await page.evaluate(() => window.__loaderMax);
     assert(max <= 1, `simultaneous loaders ${max}`);
     const after = await page.locator('[class*="z-[100]"]').count();
@@ -265,6 +267,8 @@ for (const vp of [
   });
 
   await check(`loader-servicios-${vp.name}`, 'Loader', async () => {
+    await page.waitForFunction(() => window.__loaderMax > 0, null, { timeout: 8000 });
+    await page.locator('[class*="z-[100]"]').waitFor({ state: 'detached', timeout: 8000 });
     const max = await page.evaluate(() => window.__loaderMax);
     assert(max <= 1, `simultaneous loaders ${max}`);
     return `max=${max}`;

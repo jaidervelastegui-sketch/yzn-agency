@@ -24,10 +24,14 @@ export async function generateMetadata({ params }) {
   const project = getPublicProjectBySlug(slug);
   if (!project) return {};
 
+  const canonical = `/portfolio/${project.slug}`;
+
   return {
+    alternates: { canonical, languages: { es: canonical, 'x-default': canonical } },
     title: `${project.title} | YZN`,
     description: project.description,
     openGraph: {
+      url: canonical,
       title: `${project.title} | YZN`,
       description: project.description,
       type: "article",

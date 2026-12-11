@@ -13,6 +13,7 @@ export const metadata = {
   title: 'Agencia Creativa y Productora Audiovisual',
   description: 'Producción audiovisual, branding, marketing digital y estrategia de contenido para marcas y creadores. Convertimos ideas en presencia.',
   openGraph: {
+    url: '/',
     title: 'YZN | Agencia Creativa y Productora Audiovisual',
     description: 'Producción audiovisual, branding, marketing digital y estrategia de contenido para marcas y creadores. Convertimos ideas en presencia.',
     images: ['/og-image.png'],

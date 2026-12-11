@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
+import { siteUrl } from '../../../lib/site';
 
 export async function GET() {
-  const baseUrl = 'https://yzn-agency.vercel.app';
-  
   const robots = `User-agent: *
 Allow: /
 
@@ -11,10 +10,10 @@ Disallow: /api/
 Disallow: /static/
 
 # Sitemap
-Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${siteUrl}/sitemap.xml
 
 # Host
-Host: yzn-agency.vercel.app`;
+Host: ${new URL(siteUrl).hostname}`;
 
   return new NextResponse(robots, {
     headers: {

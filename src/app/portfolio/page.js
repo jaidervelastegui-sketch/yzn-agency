@@ -10,7 +10,9 @@ import { getWhatsAppHref } from "@/lib/contact";
 export const metadata = {
   title: 'Portafolio | Proyectos Acreditados',
   description: 'Explora nuestros proyectos acreditados de producción audiovisual, branding y contenido digital. Cada proyecto, una estrategia.',
+  alternates: { canonical: '/portfolio', languages: { es: '/portfolio', 'x-default': '/portfolio' } },
   openGraph: {
+    url: '/portfolio',
     title: 'Portafolio | YZN Agency',
     description: 'Explora nuestros proyectos acreditados de producción audiovisual, branding y contenido digital.',
     images: ['/og-image.png'],

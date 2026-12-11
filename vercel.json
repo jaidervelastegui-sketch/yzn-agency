@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "migration/netlify-v1.0": false
+    }
+  }
+}

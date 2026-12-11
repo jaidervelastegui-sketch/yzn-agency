@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
+import { siteUrl } from '../../../lib/site';
 
 export async function GET() {
-  const baseUrl = 'https://yzn-agency.vercel.app';
-  
   // Static routes that should be indexed
   const staticRoutes = [
     '',
@@ -21,12 +20,12 @@ export async function GET() {
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   ${allRoutes.map(route => `
   <url>
-    <loc>${baseUrl}${route}</loc>
+    <loc>${siteUrl}${route}</loc>
     <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${route === '' ? '1.0' : '0.8'}</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${route}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${route}" />
+    <xhtml:link rel="alternate" hreflang="es" href="${siteUrl}${route}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${route}" />
   </url>`).join('')}
 </urlset>`;
 
