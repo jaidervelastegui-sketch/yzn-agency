@@ -7,7 +7,6 @@ export async function GET() {
   const staticRoutes = [
     '',
     '/servicios',
-    '/portfolio',
     // '/contacto' - anchor link, not a separate page
   ];
   
