@@ -202,3 +202,11 @@ Landing page for YZN, a creative agency (producción audiovisual, diseño, brand
 - El overlay del Loader se descarta con `waitFor({ state: 'detached' })`; no asumir un delay fijo.
 - Scripts reutilizables: `run-lighthouse-authentic.mjs`, `validate-production.mjs`, `capture-final.mjs`. Ninguno escribe dentro de `public/`.
 - Entregables de revisión: `C:\Users\Jaide\Documents\YZN_Revision_ChatGPT\Cierre08A` (sin backups ni credenciales).
+
+## Fase 08B (11 dic 2026) — trazabilidad
+
+- Candidato: rama `release/v1.0`, commit `e9c21e15293d546fa93a08bba415cc19aed576d5`. Solo se subió esa rama; `main` y `origin/main` quedaron intactos.
+- Preview de Vercel: `dpl_5vUUvvaMyaZyRGRNyTd15tcpvaNu`, entorno Preview, alias `git-release-v10`. Producción sigue en `dpl_83jZkt5ebBtN5bnLMvXnfPPLHVUo` (rama de producción `main`).
+- Si el Preview está protegido, documentarlo: no sustituir auditorías remotas por locales sin etiquetarlas. En `VALIDACION_PREVIEW.json` los bloques se llaman `remotePreview` y `localCaptures`.
+- Antes de cualquier commit: respaldo en `C:\Users\Jaide\Documents\YZN_Revision_Fase08B\yzn-agency-backup\`; `git add -u` más lista explícita de nuevos archivos; nunca `git add .`.
+- Nunca `vercel --prod`, push a main, merge ni promoción de Preview sin autorización expresa.

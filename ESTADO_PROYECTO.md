@@ -1,7 +1,18 @@
 # Estado del proyecto YZN — Registro de continuidad
 
 **Última actualización:** 11 de diciembre de 2026  
-**Fase actual:** Cierre técnico 08A en curso. Build ✅ · Lint ✅ · Sin commits, pushes ni despliegues.
+**Fase actual:** 08B completada. Rama `release/v1.0` con commit `e9c21e15293d546fa93a08bba415cc19aed576d5`, Preview de Vercel `Ready`, producción intacta. Sin publicación en producción.
+
+## Fase 08B — hechos verificados
+
+- Commit desplegado en Preview: `e9c21e15293d546fa93a08bba415cc19aed576d5` (`feat: prepare YZN website v1.0 release candidate`). Único push: `release/v1.0`.
+- Preview: `https://yzn-agency-k3b5g4zlv-alexisger25-1433s-projects.vercel.app`, `dpl_5vUUvvaMyaZyRGRNyTd15tcpvaNu`, entorno Preview, alias `git-release-v10`.
+- Producción: `https://yzn-agency.vercel.app` sigue en `dpl_83jZkt5ebBtN5bnLMvXnfPPLHVUo`. Rama de producción de Vercel: `main`.
+- El Preview está protegido con contraseña (`Login - Vercel`); no se eludió. Las auditorías remotas no sustituyeron a las locales: `VALIDACION_PREVIEW.json` separa ambos bloques.
+- Build/lint ✅ (4 warnings `<img>`). Suite local 80/80 sobre el mismo código del commit. Lighthouse local: Perf 92/100/92/100, Acc/BP/SEO 100.
+- Correcciones menores: numeración 01–04 con portafolio oculto, `hyphens:none` en modalidades y `scroll-margin-top:96px` para anclas.
+- `origin/main` (`86582d8`) tiene 3 commits posteriores a la base del candidato (`ad13dd5`); no integrados. Requieren revisión antes de cualquier merge.
+- Entregables: `C:\Users\Jaide\Documents\YZN_Revision_ChatGPT\Fase08B`. Respaldo: `C:\Users\Jaide\Documents\YZN_Revision_Fase08B\yzn-agency-backup\`.
 
 ## Cierre técnico 08A — hechos verificados (11 dic 2026)
 
